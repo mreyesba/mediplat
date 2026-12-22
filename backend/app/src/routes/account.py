@@ -1,10 +1,10 @@
 import secrets
 from pydantic import BaseModel, EmailStr
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Security, status
 from sqlalchemy.orm import Session
 from datetime import date
 from database import get_db
-from security import get_current_user, hash_password
+from security import get_current_user, hash_password, PROFILE_READ
 from config import logger
 import config
 import models
@@ -144,7 +144,7 @@ def register(
 
 @router.get("/api/me")
 def get_authenticated_profile(
-    current_user: str = Depends(get_current_user), 
+    current_user: str = Security(get_current_user, scopes=[PROFILE_READ]),
     db: Session = Depends(get_db)
 ):
     """A secure private endpoint. Only viewable if a valid httpOnly cookie is present."""

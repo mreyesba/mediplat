@@ -1,10 +1,10 @@
 from datetime import datetime
 from typing import List
 from pydantic import BaseModel
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Security, status
 from sqlalchemy.orm import Session
 from database import get_db
-from security import get_current_user
+from security import get_current_user, EVENTS_READ, EVENTS_WRITE
 from config import logger
 import models
 
@@ -30,7 +30,7 @@ class EventResponse(BaseModel):
 @router.post("/api/create_event", status_code=status.HTTP_201_CREATED)
 def create_event(
     params: CreateEvent, 
-    current_user: str = Depends(get_current_user), 
+    current_user: str = Security(get_current_user, scopes=[EVENTS_WRITE]),
     db: Session = Depends(get_db)
 ):
     logger.info("Create event.")
@@ -68,7 +68,7 @@ def create_event(
 @router.put("/api/update_event")
 def update_event(
     params: UpdateEvent, 
-    current_user: str = Depends(get_current_user), 
+    current_user: str = Security(get_current_user, scopes=[EVENTS_WRITE]),
     db: Session = Depends(get_db)
 ):
     logger.info("Update event.")
@@ -137,7 +137,7 @@ def update_event(
 @router.delete("/api/delete_event")
 def delete_event(
     id: int, 
-    current_user: str = Depends(get_current_user), 
+    current_user: str = Security(get_current_user, scopes=[EVENTS_WRITE]),
     db: Session = Depends(get_db)
 ):
     logger.info("Update event.")
@@ -177,7 +177,7 @@ def delete_event(
 
 @router.get("/api/get_events", response_model=List[EventResponse])
 def get_events(
-    current_user: str = Depends(get_current_user), 
+    current_user: str = Security(get_current_user, scopes=[EVENTS_READ]),
     db: Session = Depends(get_db)
 ):
     logger.info("Get events.")

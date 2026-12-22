@@ -6,6 +6,7 @@ dependencies = [
     "bcrypt>=5.0.0",
     "cryptography>=50.0.0",
     "fastapi[standard]>=0.140.7",
+    "fastmcp>=4.2.10",
     "passlib>=1.7.4",
     "psycopg[binary]>=3.2",
     "pydantic[email]>=2.13.4",

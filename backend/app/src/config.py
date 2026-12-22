@@ -38,6 +38,13 @@ STAFF_SIGNUP_CODE = os.getenv("STAFF_SIGNUP_CODE", "").strip() or None
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("backend_logger")
 
+# Public URLs used by the MCP OAuth flow. The backend URL is what MCP clients
+# connect to (the MCP endpoint is BACKEND_PUBLIC_URL + "/mcp", and it's the
+# audience of MCP tokens); the frontend URL hosts the login page clients are
+# sent to (FRONTEND_URL + "/oauth2.0/mcp").
+BACKEND_PUBLIC_URL = os.getenv("BACKEND_PUBLIC_URL", "http://localhost:8000").strip().rstrip("/")
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173").strip().rstrip("/")
+
 # Comma-separated list of origins allowed to call this API with credentials.
 CORS_ORIGINS = [
     origin.strip()
