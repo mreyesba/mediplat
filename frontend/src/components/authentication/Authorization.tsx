@@ -3,6 +3,9 @@ import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { API_BASE_URL } from '../../apiConfig';
 import { usePostHog } from '@posthog/react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 // Opened by the backend's OAuth /authorize step (oauth_provider.py) with
 // ?request_id=..., when an MCP client asks for access. The user signs in, the
@@ -112,8 +115,8 @@ function Authorization() {
     if (redirecting) {
         return (
             <Frame>
-                <div className="flex flex-col gap-4 border p-4 rounded bg-white shadow-sm">
-                    <p className="text-sm text-slate-700">{t('oauth.redirecting')}</p>
+                <div className="flex flex-col gap-4 rounded-xl border bg-card p-5 shadow-sm">
+                    <p className="text-sm text-foreground">{t('oauth.redirecting')}</p>
                 </div>
             </Frame>
         );
@@ -124,9 +127,9 @@ function Authorization() {
     if (shownRequestError) {
         return (
             <Frame>
-                <div className="flex flex-col gap-4 border p-4 rounded bg-white shadow-sm">
+                <div className="flex flex-col gap-4 rounded-xl border bg-card p-5 shadow-sm">
                     <h2 className="text-xl font-bold">{t('oauth.title')}</h2>
-                    <p className="text-sm text-red-600 font-medium">{shownRequestError}</p>
+                    <p className="text-sm text-destructive font-medium">{shownRequestError}</p>
                 </div>
             </Frame>
         );
@@ -136,55 +139,50 @@ function Authorization() {
     return (
         <Frame>
             <form
-                className="flex flex-col gap-4 border p-4 rounded bg-white shadow-sm"
+                className="flex flex-col gap-4 rounded-xl border bg-card p-5 shadow-sm"
                 onSubmit={handleLoginSubmit}>
                 <h2 className="text-xl font-bold">{t('oauth.title')}</h2>
                 {requestInfo && (
-                    <div className="text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded px-3 py-2 flex flex-col gap-1">
+                    <div className="text-sm text-foreground bg-muted border rounded-lg px-3 py-2 flex flex-col gap-1">
                         <p className="font-semibold">
                             {t('oauth.requestFrom', { client: requestInfo.client_name || t('oauth.unknownClient') })}
                         </p>
                         <p>{t('oauth.redirectTo', { host: requestInfo.redirect_host })}</p>
-                        <p className="text-slate-500">{t('oauth.notYou')}</p>
+                        <p className="text-muted-foreground">{t('oauth.notYou')}</p>
                     </div>
                 )}
                 <div className="flex flex-col gap-1">
-                    <label
-                        htmlFor={loginUsernameId}
-                        className="text-sm font-semibold text-slate-700">
+                    <Label
+                        htmlFor={loginUsernameId}>
                         {t('account.username')}
-                    </label>
-                    <input
+                    </Label>
+                    <Input
                         id={loginUsernameId}
                         type="text"
                         value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                        className="border rounded px-3 py-2" required />
+                        onChange={(e) => setUsername(e.target.value)} required />
                 </div>
                 <div className="flex flex-col gap-1">
-                    <label
-                        htmlFor={loginPasswordId}
-                        className="text-sm font-semibold text-slate-700">
+                    <Label
+                        htmlFor={loginPasswordId}>
                         {t('account.password')}
-                    </label>
-                    <input
+                    </Label>
+                    <Input
                         id={loginPasswordId}
                         type="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="border rounded px-3 py-2"
                         required />
                 </div>
                 {errorMessage && (
-                    <p className="text-sm text-red-600 font-medium">{errorMessage}</p>
+                    <p className="text-sm text-destructive font-medium">{errorMessage}</p>
                 )}
-                <button
+                <Button
                     type="submit"
-                    disabled={!requestInfo || submitting}
-                    className="bg-sky-600 text-white font-bold py-2 rounded disabled:opacity-50">
+                    disabled={!requestInfo || submitting}>
                     {t('oauth.approve')}
-                </button>
-                <p className="text-sm text-slate-600 text-center">
+                </Button>
+                <p className="text-sm text-muted-foreground text-center">
                     {t('account.forgotPassword')}
                 </p>
             </form>

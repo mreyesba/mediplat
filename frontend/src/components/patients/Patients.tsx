@@ -8,6 +8,8 @@ import { CreatePatientForm } from "./CreatePatientForm";
 import { PatientDetailView } from "./PatientDetailView";
 import { apiFetch } from "../../api";
 import { usePostHog } from "@posthog/react";
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 
 const lastEntryDate = (patient: Patient) =>
     patient.entries.reduce<Date | null>((latest, entry) => {
@@ -81,25 +83,23 @@ function Patients() {
     const selectedPatient = patients.find((p) => p.identifier === selectedIdentifier);
 
     return (
-        <div className="flex h-svh bg-background text-slate-800 overflow-hidden">
+        <div className="flex h-svh bg-background text-foreground overflow-hidden">
             {/* MAIN PANEL */}
             <main className={`${showListOnMobile ? "hidden md:flex" : "flex"} flex-1 flex-col h-full overflow-hidden border-r`}>
             {/* Top Bar */}
-            <div className="bg-white border-b px-4 md:px-6 flex justify-between items-center gap-2 shadow-sm">
-                <button
+            <div className="bg-card border-b px-4 md:px-6 flex justify-between items-center gap-2 shadow-sm">
+                <Button variant="link"
                     type="button"
-                    onClick={() => setShowListOnMobile(true)}
-                    className="md:hidden py-3 text-sm font-medium text-sky-600"
+                    onClick={() => setShowListOnMobile(true)} className="md:hidden"
                 >
                     ‹ {t('patients.backToList')}
-                </button>
-                <h1 className="hidden md:block text-xl font-bold text-slate-800">{t('patients.title')}</h1>
-                <button
+                </Button>
+                <h1 className="hidden md:block text-xl font-bold text-foreground">{t('patients.title')}</h1>
+                <Button
                 onClick={startCreating}
-                className="bg-sky-600 hover:bg-sky-700 text-white font-medium px-4 py-2 rounded-lg text-sm transition"
                 >
                 {t('patients.addNew')}
-                </button>
+                </Button>
             </div>
 
             {/* Content Area */}
@@ -122,7 +122,7 @@ function Patients() {
                     onRefreshData={fetchPatients}
                 />
                 ) : (
-                <div className="text-center text-slate-400 py-12">
+                <div className="text-center text-muted-foreground py-12">
                     {isLoading ? t('patients.loading') : t('patients.noneSelected')}
                 </div>
                 )}
@@ -130,26 +130,24 @@ function Patients() {
             </main>
 
             {/* SIDEBAR: PATIENT LIST */}
-            <aside className={`${showListOnMobile ? "flex" : "hidden md:flex"} w-full md:w-80 bg-white flex-col h-full border-l`}>
+            <aside className={`${showListOnMobile ? "flex" : "hidden md:flex"} w-full md:w-80 bg-card flex-col h-full border-l`}>
             <div className="p-4 border-b space-y-3">
                 {/* Phones: the main panel (with its title bar) is hidden while the list shows */}
                 <div className="md:hidden flex justify-between items-center gap-2">
-                    <h1 className="text-xl font-bold text-slate-800 m-0">{t('patients.title')}</h1>
-                    <button
+                    <h1 className="text-xl font-bold text-foreground m-0">{t('patients.title')}</h1>
+                    <Button
                         onClick={startCreating}
-                        className="bg-sky-600 hover:bg-sky-700 text-white font-medium px-3 py-2 rounded-lg text-sm transition"
                     >
                         {t('patients.addNew')}
-                    </button>
+                    </Button>
                 </div>
-                <input
+                <Input
                 type="text"
                 placeholder={t('patients.searchPlaceholder')}
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full px-3 py-2 border rounded-lg text-sm outline-sky-500"
+                onChange={(e) => setSearchTerm(e.target.value)} className="w-full"
                 />
-                {errorMessage && <p className="text-xs text-red-600">{errorMessage}</p>}
+                {errorMessage && <p className="text-xs text-destructive">{errorMessage}</p>}
             </div>
 
             <div className="flex-1 overflow-y-auto divide-y">
@@ -167,20 +165,20 @@ function Patients() {
                         posthog?.capture('patients-select');
                     }}
                     className={`w-full text-left p-4 transition flex flex-col gap-1 ${
-                        isSelected ? "bg-sky-50 border-l-4 border-sky-600" : "hover:bg-slate-50"
+                        isSelected ? "bg-accent border-l-4 border-primary" : "hover:bg-muted"
                     }`}
                     >
                     <div className="flex justify-between items-center">
-                        <span className="font-semibold text-sm text-slate-800">
+                        <span className="font-semibold text-sm text-foreground">
                         {patient.first_name} {patient.last_name}
                         </span>
-                        <span className="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded">
+                        <span className="text-[11px] bg-muted text-muted-foreground px-2 py-0.5 rounded">
                         {t('patients.entries', { count: patient.entries.length })}
                         </span>
                     </div>
-                    <span className="text-xs text-slate-400">{t('patients.idLabel')}: {patient.identifier}</span>
+                    <span className="text-xs text-muted-foreground">{t('patients.idLabel')}: {patient.identifier}</span>
                     {lastEntry && (
-                        <span className="text-xs text-slate-400" title={lastEntry.toLocaleString()}>
+                        <span className="text-xs text-muted-foreground" title={lastEntry.toLocaleString()}>
                         {t('patients.lastEntry', {
                             when: formatDistanceToNow(lastEntry, { addSuffix: true, locale: dateLocale }),
                         })}

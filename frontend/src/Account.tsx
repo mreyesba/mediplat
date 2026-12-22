@@ -23,7 +23,7 @@ function Account() {
             {/* Button Changes into a Router Link to swap sub-pages without losing app state */}
             <Link
                 to={isSignUp ? "/account/login" : "/account/signup"}
-                className="text-blue-600 hover:underline block text-center"
+                className="text-primary hover:underline block text-center"
             >
                 {isSignUp
                     ? t('account.haveAccount')

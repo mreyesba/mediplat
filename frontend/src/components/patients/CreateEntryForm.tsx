@@ -6,6 +6,10 @@ import { entryDraftKey } from "../../storageKeys";
 import type { Entry } from "./types";
 import rawTextContentEs from '../../assets/entry_templates/template_es.txt?raw';
 import rawTextContentEn from '../../assets/entry_templates/template_en.txt?raw';
+import { X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { cn } from '@/lib/utils';
 
 const templates: Record<string, string> = {
     es: rawTextContentEs,
@@ -140,20 +144,17 @@ export const CreateEntryForm: React.FC<CreateEntryFormProps> = ({
         posthog?.capture('entries-copy-previous-used');
     };
 
-    const navButtonClass =
-        "px-3 py-1.5 border rounded-lg text-xs text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-transparent";
-
     return (
         <form onSubmit={handleSubmit} className="flex flex-col h-full">
             <div className="flex flex-wrap justify-between items-center gap-x-4 gap-y-2 border-b px-4 sm:px-6 py-3 sm:py-4 shrink-0">
                 <div className="text-left">
-                    <h2 className="text-lg font-bold text-slate-800">
+                    <h2 className="text-lg font-bold text-foreground">
                         {readOnly
                             ? t('patients.detail.entryNumber', { id: entry.id })
                             : t('patients.entryForm.title')}
                     </h2>
                     {readOnly && (
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-muted-foreground">
                             {new Date(entry.created_at).toLocaleString([], {
                                 dateStyle: "medium",
                                 timeStyle: "short",
@@ -164,102 +165,100 @@ export const CreateEntryForm: React.FC<CreateEntryFormProps> = ({
                 <div className="flex items-center gap-2">
                     {readOnly && (
                         <>
-                            <button
+                            <Button
+                                variant="outline"
+                                size="sm"
                                 type="button"
                                 onClick={onOlder}
                                 disabled={!onOlder}
-                                className={navButtonClass}
                                 title="←"
                             >
                                 ‹ {t('patients.entryForm.older')}
-                            </button>
-                            <button
+                            </Button>
+                            <Button
+                                variant="outline"
+                                size="sm"
                                 type="button"
                                 onClick={onNewer}
                                 disabled={!onNewer}
-                                className={navButtonClass}
                                 title="→"
                             >
                                 {t('patients.entryForm.newer')} ›
-                            </button>
+                            </Button>
                         </>
                     )}
-                    <button
+                    <Button
+                        variant="ghost"
+                        size="icon"
                         type="button"
                         disabled={isSubmitting}
                         onClick={requestClose}
-                        className="ml-2 text-slate-400 hover:text-slate-600 text-2xl leading-none disabled:opacity-50"
+                        className="ml-2"
                         aria-label={t('patients.entryForm.close')}
                     >
-                        &times;
-                    </button>
+                        <X aria-hidden="true" className="size-5" />
+                    </Button>
                 </div>
             </div>
 
             {!readOnly && (
                 <div className="flex flex-wrap gap-2 min-h-0 px-4 sm:px-6 py-3 sm:py-4 shrink-0">
-                        <button
+                        <Button variant="outline"
                             type="button"
                             onClick={onAddTemplate}
                             disabled={info !== ""}
-                            className="px-4 py-2 border rounded-lg text-sm text-slate-600 hover:bg-slate-50 disabled:opacity-50"
                         >
                             {t('patients.entryForm.addTemplate')}
-                        </button>
+                        </Button>
                         {previousInfo !== undefined && (
-                            <button
+                            <Button variant="outline"
                                 type="button"
                                 onClick={onCopyPrevious}
                                 disabled={info !== ""}
-                                className="px-4 py-2 border rounded-lg text-sm text-slate-600 hover:bg-slate-50 disabled:opacity-50"
                             >
                                 {t('patients.entryForm.copyPrevious')}
-                            </button>
+                            </Button>
                         )}
                 </div>
             )}
 
             <div className="flex-1 min-h-0 px-4 sm:px-6 py-3 sm:py-4">
-                <textarea
+                <Textarea
                     autoFocus={!readOnly}
                     readOnly={readOnly}
                     value={info}
                     onChange={(e) => updateInfo(e.target.value)}
                     placeholder={readOnly ? undefined : t('patients.entryForm.placeholder')}
-                    className={`w-full h-full p-4 border rounded-lg text-sm text-left leading-relaxed outline-none resize-none ${
-                        readOnly ? "bg-slate-50 text-slate-700" : "focus:ring-2 focus:ring-sky-500"
-                    }`}
+                    // field-sizing-content would grow it with the text; the panel sets the height instead
+                    className={cn('h-full p-4 leading-relaxed resize-none [field-sizing:fixed]', readOnly && 'bg-muted')}
                     required={!readOnly}
                 />
             </div>
 
             <div className="flex justify-between items-center border-t px-4 sm:px-6 py-3 sm:py-4 shrink-0">
-                <p className="text-xs text-red-600">{error}</p>
+                <p className="text-xs text-destructive">{error}</p>
                 {readOnly ? (
-                    <button
+                    <Button variant="outline"
                         type="button"
                         onClick={requestClose}
-                        className="px-4 py-2 border rounded-lg text-sm text-slate-600 hover:bg-slate-50"
                     >
                         {t('patients.entryForm.close')}
-                    </button>
+                    </Button>
                 ) : (
                     <div className="flex gap-2">
-                        <button
+                        <Button variant="outline"
                             type="button"
                             disabled={isSubmitting}
                             onClick={requestClose}
-                            className="px-4 py-2 border rounded-lg text-sm text-slate-600 hover:bg-slate-50 disabled:opacity-50"
                         >
                             {t('patients.entryForm.cancel')}
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                             type="submit"
                             disabled={isSubmitting || !info.trim()}
-                            className="bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white font-semibold px-6 py-2 rounded-lg text-sm transition"
                         >
                             {isSubmitting ? t('patients.entryForm.saving') : t('patients.entryForm.submit')}
-                        </button>
+                        </Button>
                     </div>
                 )}
             </div>

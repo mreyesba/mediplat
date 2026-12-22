@@ -140,7 +140,7 @@
 
 /* 1. Global Container Styling */
 .rbc-calendar {
-  @apply font-sans text-neutral-800;
+  @apply font-sans text-foreground;
 }
 
 /* 2. Header and Navigation Row Cleanup */
@@ -159,24 +159,24 @@
 }
 
 .rbc-toolbar-label {
-  @apply text-lg font-bold text-neutral-900 !text-center;
+  @apply text-lg font-bold text-foreground !text-center;
 }
 
 .rbc-btn-group {
-  @apply bg-neutral-100 p-0.5 rounded-lg !border-none shadow-inner !inline-flex gap-0.5;
+  @apply bg-muted p-0.5 rounded-lg !border-none shadow-inner !inline-flex gap-0.5;
 }
 
 .rbc-btn-group button {
-  @apply !bg-transparent !text-neutral-600 px-3 py-1 rounded-md text-xs font-semibold !border-none cursor-pointer transition-all hover:!text-neutral-900 hover:bg-white/50 active:bg-transparent shadow-none !m-0;
+  @apply !bg-transparent !text-muted-foreground px-3 py-1 rounded-md text-xs font-semibold !border-none cursor-pointer transition-all hover:!text-foreground hover:bg-card/50 active:bg-transparent shadow-none !m-0;
 }
 
 .rbc-btn-group button.rbc-active {
-  @apply !bg-white !text-neutral-900 shadow-sm !font-bold;
+  @apply !bg-card !text-foreground shadow-sm !font-bold;
 }
 
 /* 3. Grid Column Headers Styling */
 .rbc-header {
-  @apply border-b border-neutral-200 py-3 text-xs font-bold uppercase tracking-wider text-neutral-500 bg-neutral-50/50 !border-l-0 text-center;
+  @apply border-b border-border py-3 text-xs font-bold uppercase tracking-wider text-muted-foreground bg-muted/50 !border-l-0 text-center;
 }
 
 /* 4. Grid Intersection Line Cleans */
@@ -188,16 +188,16 @@
 .rbc-month-row,
 .rbc-time-header-content,
 .rbc-time-header {
-  @apply !border-neutral-100;
+  @apply !border-border;
 }
 
 .rbc-current-time-indicator {
-  @apply bg-red-500 h-0.5;
+  @apply bg-warning h-0.5;
 }
 
 /* 5. Modern Event Blocks Overrides */
 .rbc-event {
-  @apply !bg-neutral-950 !text-neutral-50 !rounded-lg !px-2.5 !py-1 !text-xs !font-medium !border-none !shadow-sm transition-all hover:scale-[1.01] hover:!bg-neutral-900;
+  @apply !bg-primary !text-primary-foreground !rounded-lg !px-2.5 !py-1 !text-xs !font-medium !border-none !shadow-sm transition-all hover:scale-[1.01] hover:!bg-primary/90;
 }
 
 /* Aligns text baseline for week/day views */
@@ -207,9 +207,9 @@
 
 /* 6. Month-view Day Numbers spacing */
 .rbc-date-cell {
-  @apply p-2 text-right text-xs font-medium text-neutral-500;
+  @apply p-2 text-right text-xs font-medium text-muted-foreground;
 }
 
 .rbc-off-option, .rbc-off-range-bg {
-  @apply bg-neutral-50/30 text-neutral-300;
+  @apply bg-muted/30 text-muted-foreground/60;
 }

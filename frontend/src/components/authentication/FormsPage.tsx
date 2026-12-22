@@ -4,6 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from './useAuth';
 import { API_BASE_URL } from '../../apiConfig';
 import { usePostHog } from '@posthog/react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { NativeSelect } from '@/components/ui/native-select';
 
 interface FormsPageProps {
   type: 'login' | 'signup';
@@ -171,50 +175,45 @@ function FormsPage({ type }: FormsPageProps) {
     if (type === 'login') {
         return (
             <form 
-                className="flex flex-col gap-4 border p-4 rounded bg-white shadow-sm" 
+                className="flex flex-col gap-4 rounded-xl border bg-card p-5 shadow-sm" 
                 onSubmit={handleLoginSubmit}>
                 <h2 className="text-xl font-bold">{t('account.welcomeBack')}</h2>
                 {sessionExpired && (
-                    <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded px-3 py-2">
+                    <p className="text-sm text-warning-soft-foreground bg-warning-soft rounded-lg px-3 py-2">
                         {t('account.sessionExpired')}
                     </p>
                 )}
                 <div className="flex flex-col gap-1">
-                    <label
-                        htmlFor={loginUsernameId}
-                        className="text-sm font-semibold text-slate-700">
+                    <Label
+                        htmlFor={loginUsernameId}>
                         {t('account.username')}
-                    </label>
-                    <input
+                    </Label>
+                    <Input
                         id={loginUsernameId}
                         type="text"
                         value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                        className="border rounded px-3 py-2" required />
+                        onChange={(e) => setUsername(e.target.value)} required />
                 </div>
                 <div className="flex flex-col gap-1">
-                    <label
-                        htmlFor={loginPasswordId}
-                        className="text-sm font-semibold text-slate-700">
+                    <Label
+                        htmlFor={loginPasswordId}>
                         {t('account.password')}
-                    </label>
-                    <input
+                    </Label>
+                    <Input
                         id={loginPasswordId}
                         type="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="border rounded px-3 py-2"
                         required />
                 </div>
                 {errorMessage && (
-                    <p className="text-sm text-red-600 font-medium">{errorMessage}</p>
+                    <p className="text-sm text-destructive font-medium">{errorMessage}</p>
                 )}
-                <button
-                    type="submit"
-                    className="bg-sky-600 text-white font-bold py-2 rounded">
+                <Button
+                    type="submit">
                     {t('account.logIn')}
-                </button>
-                <p className="text-sm text-slate-600 text-center">
+                </Button>
+                <p className="text-sm text-muted-foreground text-center">
                     {t('account.forgotPassword')}
                 </p>
             </form>
@@ -224,30 +223,28 @@ function FormsPage({ type }: FormsPageProps) {
     // Multi-Step Sign Up Forms Rendering Layout
     return (
         <form 
-            className="flex flex-col gap-4 border p-4 rounded bg-white shadow-sm" 
+            className="flex flex-col gap-4 rounded-xl border bg-card p-5 shadow-sm" 
             onSubmit={handleNextStep}>
             <div className="flex justify-between items-center border-b pb-2 mb-2">
                 <h2 className="text-xl font-bold">
                     {t('account.createAccount')}
                 </h2>
-                <span className="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded font-mono">
+                <span className="text-xs bg-muted text-muted-foreground px-2 py-1 rounded font-mono">
                     {t('account.stepOf', { step })}
                 </span>
             </div>
 
             {step >= 1 && (
             <div className="flex flex-col gap-1">
-                <label
-                    htmlFor={signupEmailId}
-                    className="text-sm font-semibold text-slate-700">
+                <Label
+                    htmlFor={signupEmailId}>
                     {t('account.enterEmail')}
-                </label>
-                <input 
+                </Label>
+                <Input 
                     id={signupEmailId}
                     type="email" 
                     value={email} 
                     onChange={(e) => setEmail(e.target.value)} 
-                    className="border rounded px-3 py-2 outline-sky-500" 
                     disabled={step > 1}
                     required />
             </div>
@@ -255,134 +252,118 @@ function FormsPage({ type }: FormsPageProps) {
 
             {step >= 2 && (
             <div className="flex flex-col gap-1">
-                <label
-                    htmlFor={signupUsernameId}
-                    className="text-sm font-semibold text-slate-700">
+                <Label
+                    htmlFor={signupUsernameId}>
                     {t('account.chooseUsername')}
-                </label>
-                <input 
+                </Label>
+                <Input 
                     id={signupUsernameId}
                     type="text" 
                     value={username} 
                     onChange={(e) => setUsername(e.target.value)} 
-                    className="border rounded px-3 py-2 outline-sky-500" 
                     disabled={step > 2}
                     required />
             </div>
             )}
 
             {step === 3 && (
-            <div>
+            <div className="flex flex-col gap-4">
                 <div className="flex flex-col gap-1">
-                    <label
-                        htmlFor={signupPasswordId}
-                        className="text-sm font-semibold text-slate-700">
+                    <Label
+                        htmlFor={signupPasswordId}>
                         {t('account.securePassword')}
-                    </label>
-                    <input 
+                    </Label>
+                    <Input 
                         id={signupPasswordId}
                         type="password" 
                         value={password} 
                         onChange={(e) => setPassword(e.target.value)} 
-                        className="border rounded px-3 py-2 outline-sky-500" 
                         required />
                 </div>
 
                 <div className="flex flex-col gap-1">
-                    <label
-                        className="text-sm font-semibold text-slate-700">
+                    <Label>
                         {t('account.confirmPassword')}
-                    </label>
-                    <input
+                    </Label>
+                    <Input
                         type="password" 
                         value={passwordConfirm} 
                         onChange={(e) => setPasswordConfirm(e.target.value)} 
-                        className="border rounded px-3 py-2 outline-sky-500" 
                         required />
                 </div>
 
                 <div className="flex flex-col gap-1">
-                    <label
-                        htmlFor={signupFirstNameId}
-                        className="text-sm font-semibold text-slate-700">
+                    <Label
+                        htmlFor={signupFirstNameId}>
                         {t('account.firstName')}
-                    </label>
-                    <input 
+                    </Label>
+                    <Input 
                         id={signupFirstNameId}
                         type="text" 
                         value={firstName} 
                         onChange={(e) => setFirstName(e.target.value)} 
-                        className="border rounded px-3 py-2 outline-sky-500" 
                         required />
                 </div>
 
                 <div className="flex flex-col gap-1">
-                    <label
-                        htmlFor={signupLastNameId}
-                        className="text-sm font-semibold text-slate-700">
+                    <Label
+                        htmlFor={signupLastNameId}>
                         {t('account.lastName')}
-                    </label>
-                    <input 
+                    </Label>
+                    <Input 
                         id={signupLastNameId}
                         type="text" 
                         value={lastName} 
                         onChange={(e) => setLastName(e.target.value)} 
-                        className="border rounded px-3 py-2 outline-sky-500" 
                         required />
                 </div>
 
                 <div className="flex flex-col gap-1">
-                    <label
-                        htmlFor={signupDobId}
-                        className="text-sm font-semibold text-slate-700">
+                    <Label
+                        htmlFor={signupDobId}>
                         {t('account.dob')}
-                    </label>
-                    <input 
+                    </Label>
+                    <Input 
                         id={signupDobId}
                         type="date" 
                         value={dob} 
-                        onChange={(e) => setDob(e.target.value)} 
-                        className="border rounded px-3 py-2 outline-sky-500 w-full min-w-[200px] bg-white text-slate-800" 
+                        onChange={(e) => setDob(e.target.value)} className="w-full min-w-[200px]" 
                         required />
                 </div>
 
                 <div>
                     <div className="flex flex-col gap-1">
-                        <label
-                            htmlFor={signupRoleId}
-                            className="text-sm font-semibold text-slate-700">
+                        <Label
+                            htmlFor={signupRoleId}>
                             {t('account.role')}
-                        </label>
-                        <select
+                        </Label>
+                        <NativeSelect
                             id={signupRoleId}
                             value={role}
-                            onChange={(e) => setRole(e.target.value)}
-                            className="border rounded px-3 py-2 outline-sky-500 bg-white"
+                            onChange={(e) => setRole(e.target.value)} className="w-full"
                             required>
                             <option value="">{t('account.selectOption')}</option>
                             <option value="provider">{t('account.roleProvider')}</option>
                             <option value="front_desk">{t('account.roleFrontDesk')}</option>
                             <option value="clinic_admin">{t('account.roleClinicAdmin')}</option>
-                        </select>
+                        </NativeSelect>
                     </div>
                 </div>
 
                 {needsStaffCode && (
                 <div className="flex flex-col gap-1">
-                    <label
-                        htmlFor={signupStaffCodeId}
-                        className="text-sm font-semibold text-slate-700">
+                    <Label
+                        htmlFor={signupStaffCodeId}>
                         {t('account.staffCode')}
-                    </label>
-                    <input
+                    </Label>
+                    <Input
                         id={signupStaffCodeId}
                         type="password"
                         autoComplete="off"
                         value={staffCode}
                         onChange={(e) => setStaffCode(e.target.value)}
-                        className="border rounded px-3 py-2 outline-sky-500"
                         required />
-                    <p className="text-xs text-slate-500">{t('account.staffCodeHint')}</p>
+                    <p className="text-xs text-muted-foreground">{t('account.staffCodeHint')}</p>
                 </div>
                 )}
             </div>
@@ -390,7 +371,7 @@ function FormsPage({ type }: FormsPageProps) {
 
             <div className="flex gap-2 justify-end mt-2">
             {errorMessage && (
-                <p className="text-sm text-red-600 font-medium">{errorMessage}</p>
+                <p className="text-sm text-destructive font-medium">{errorMessage}</p>
             )}
             {step > 1 && (
                 <button
@@ -399,16 +380,15 @@ function FormsPage({ type }: FormsPageProps) {
                         setStep(step - 1);
                         posthog?.capture('signup-back', { from_step: step });
                     }}
-                    className="border px-4 py-2 rounded text-sm hover:bg-slate-50">
+                    className="border px-4 py-2 rounded text-sm hover:bg-muted">
                     {t('account.back')}
                 </button>
             )}
-            <button
+            <Button
                 type="submit"
-                disabled={loading}
-                className="bg-sky-600 hover:bg-sky-700 text-white font-bold px-6 py-2 rounded text-sm disabled:opacity-50">
+                disabled={loading}>
                 {loading ? t('account.verifying') : step === 3 ? t('account.completeSignUp') : t('account.continue')}
-            </button>
+            </Button>
             </div>
         </form>
     );

@@ -8,6 +8,10 @@ import { Plus, Calendar as CalendarIcon, AlertCircle, Loader2, Clock, Trash2 } f
 import { apiFetch } from "../../api";
 import { usePostHog } from "@posthog/react";
 import "./CalendarView.css";
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { NativeSelect } from '@/components/ui/native-select';
 
 const locales = { "en-US": enUS, es };
 
@@ -375,13 +379,13 @@ export function CalendarView() {
     };
 
     return (
-    <div className="px-3 sm:px-6 max-w-7xl mx-auto bg-white rounded-xl shadow-md border border-neutral-100 min-h-screen flex flex-col gap-2">
-        <div className="flex flex-wrap justify-between items-center gap-2 py-2 border-b border-neutral-200">
+    <div className="px-3 sm:px-6 max-w-7xl mx-auto bg-card rounded-xl shadow-md border border-border min-h-screen flex flex-col gap-2">
+        <div className="flex flex-wrap justify-between items-center gap-2 py-2 border-b border-border">
         <div className="flex items-center gap-2">
-            <CalendarIcon className="h-6 w-6 text-neutral-700" />
-            <h1 className="text-2xl font-bold text-neutral-800">{t('appointments.title')}</h1>
+            <CalendarIcon className="h-6 w-6 text-foreground" />
+            <h1 className="text-2xl font-bold text-foreground">{t('appointments.title')}</h1>
         </div>
-        <button
+        <Button
             onClick={() => {
             setEditingEventId(null);
             setNewEventTitle("");
@@ -392,10 +396,9 @@ export function CalendarView() {
             setIsModalOpen(true);
             posthog?.capture('appointments-create-event-open');
             }}
-            className="flex items-center gap-2 bg-neutral-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-neutral-800 transition-colors"
         >
-            <Plus className="h-4 w-4" /> {t('appointments.createEvent')}
-        </button>
+            <Plus aria-hidden="true" /> {t('appointments.createEvent')}
+        </Button>
         </div>
 
         <div className="flex-1 min-h-[70vh]">
@@ -418,20 +421,20 @@ export function CalendarView() {
             style={{ height: "75vh" }}
             eventPropGetter={() => ({
             className:
-                "!bg-blue-600 !text-white !rounded-md !px-2 !py-0.5 !text-xs !font-medium !border-none !shadow-sm",
+                "!bg-primary !text-primary-foreground !rounded-md !px-2 !py-0.5 !text-xs !font-medium !border-none !shadow-sm",
             })}
         />
         </div>
 
         {isModalOpen && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div className="bg-white rounded-xl p-6 w-full max-w-md shadow-2xl relative">
-            <h3 className="text-lg font-bold text-neutral-900 mb-4">
+        <div className="fixed inset-0 bg-sidebar/50 z-50 flex items-center justify-center p-4">
+            <div className="bg-card rounded-xl p-6 w-full max-w-md shadow-2xl relative">
+            <h3 className="text-lg font-bold text-foreground mb-4">
                 {editingEventId ? t('appointments.editEvent') : t('appointments.planEvent')}
             </h3>
 
             {errorMessage && (
-                <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg flex items-center gap-2 text-red-700 text-xs font-medium">
+                <div className="mb-4 p-3 bg-destructive/10 rounded-lg flex items-center gap-2 text-destructive text-xs font-medium">
                 <AlertCircle className="h-4 w-4 shrink-0" />
                 <span>{errorMessage}</span>
                 </div>
@@ -439,101 +442,99 @@ export function CalendarView() {
 
             <form onSubmit={handleSaveEventSubmit} className="flex flex-col gap-4">
                 <div>
-                <label className="text-xs font-semibold text-neutral-500 block mb-1">
+                <Label className="mb-1.5">
                     {t('appointments.eventTitle')}
-                </label>
-                <input
+                </Label>
+                <Input
                     type="text"
                     required
                     disabled={isBusy}
                     placeholder={t('appointments.eventTitlePlaceholder')}
                     value={newEventTitle}
                     onChange={(e) => setNewEventTitle(e.target.value)}
-                    className="w-full border border-neutral-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-neutral-900 disabled:bg-neutral-100"
                 />
                 </div>
 
                 {/* Clean Date Picker */}
                 <div>
-                <label className="text-xs font-semibold text-neutral-500 block mb-1">
+                <Label className="mb-1.5">
                     {t('appointments.date')}
-                </label>
-                <input
+                </Label>
+                <Input
                     type="date"
                     required
                     disabled={isBusy}
                     value={eventDate}
                     onChange={(e) => setEventDate(e.target.value)}
-                    className="w-full border border-neutral-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-neutral-900 disabled:bg-neutral-100"
                 />
                 </div>
 
                 {/* Time Selection with Dropdowns */}
                 <div className="grid grid-cols-2 gap-3">
                 <div>
-                    <label className="text-xs font-semibold text-neutral-500 block mb-1">
+                    <Label className="mb-1.5">
                         {t('appointments.startTime')}
-                    </label>
-                    <select
+                    </Label>
+                    <NativeSelect
                     value={startTime}
                     disabled={isBusy}
                     onChange={(e) => setStartTime(e.target.value)}
-                    className="w-full border border-neutral-300 rounded-lg px-2 py-2 text-sm focus:outline-none focus:border-neutral-900 bg-white disabled:bg-neutral-100"
+                    className="w-full"
                     >
                     {TIME_SLOTS.map((slot) => (
                         <option key={slot.value} value={slot.value}>
                         {slot.label}
                         </option>
                     ))}
-                    </select>
+                    </NativeSelect>
                 </div>
 
                 <div>
-                    <label className="text-xs font-semibold text-neutral-500 block mb-1">
+                    <Label className="mb-1.5">
                         {t('appointments.endTime')}
-                    </label>
-                    <select
+                    </Label>
+                    <NativeSelect
                     value={endTime}
                     disabled={isBusy}
                     onChange={(e) => setEndTime(e.target.value)}
-                    className="w-full border border-neutral-300 rounded-lg px-2 py-2 text-sm focus:outline-none focus:border-neutral-900 bg-white disabled:bg-neutral-100"
+                    className="w-full"
                     >
                     {TIME_SLOTS.map((slot) => (
                         <option key={slot.value} value={slot.value}>
                         {slot.label}
                         </option>
                     ))}
-                    </select>
+                    </NativeSelect>
                 </div>
                 </div>
 
                 {/* Quick Duration Pills */}
                 <div>
-                <label className="text-xs font-semibold text-neutral-400 block mb-1.5 flex items-center gap-1">
+                <Label className="mb-1.5">
                     <Clock className="h-3 w-3" /> {t('appointments.quickDuration')}
-                </label>
+                </Label>
                 <div className="flex gap-2">
                     {DURATION_PRESETS.map((preset) => (
-                    <button
+                    <Button variant="secondary" size="sm"
                         key={preset.label}
                         type="button"
                         disabled={isBusy}
                         onClick={() => applyDurationPreset(preset.minutes)}
-                        className="px-2.5 py-1 text-xs font-medium rounded-md border border-neutral-200 text-neutral-700 bg-neutral-50 hover:bg-neutral-100 hover:border-neutral-300 transition-colors"
                     >
                         +{preset.label}
-                    </button>
+                    </Button>
                     ))}
                 </div>
                 </div>
 
                 <div className={`flex items-center pt-2 border-t mt-2 ${editingEventId ? "justify-between" : "justify-end"}`}>
                 {editingEventId && (
-                    <button
+                    <Button
+                        variant="ghost"
                         type="button"
                         disabled={isBusy}
                         onClick={handleDeleteEvent}
-                        className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg disabled:opacity-50"
+                        className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                     >
                         {isDeleting ? (
                         <>
@@ -546,21 +547,20 @@ export function CalendarView() {
                             {t('appointments.delete')}
                         </>
                         )}
-                    </button>
+                    </Button>
                 )}
                 <div className="flex gap-2">
-                <button
+                <Button
+                    variant="ghost"
                     type="button"
                     disabled={isBusy}
                     onClick={handleCancel}
-                    className="px-4 py-2 text-sm font-medium text-neutral-600 hover:bg-neutral-100 rounded-lg disabled:opacity-50"
                 >
                     {t('appointments.cancel')}
-                </button>
-                <button
+                </Button>
+                <Button
                     type="submit"
                     disabled={isBusy}
-                    className="px-4 py-2 text-sm font-medium bg-neutral-900 text-white rounded-lg hover:bg-neutral-800 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                 >
                     {isSubmitting ? (
                     <>
@@ -570,7 +570,7 @@ export function CalendarView() {
                     ) : (
                     t('appointments.save')
                     )}
-                </button>
+                </Button>
                 </div>
                 </div>
             </form>
