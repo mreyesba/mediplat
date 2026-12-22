@@ -163,5 +163,16 @@
   },
   "dashboards": {
     "title": "Tablero"
-  }
+  },
+    "oauth": {
+        "title": "Conectar un cliente MCP",
+        "requestFrom": "{{client}} solicita acceso a tu cuenta de MediPlat.",
+        "unknownClient": "Un cliente MCP",
+        "redirectTo": "Después de iniciar sesión volverás a {{host}}.",
+        "notYou": "Si no iniciaste esto desde tu propio cliente MCP, cierra esta página.",
+        "approve": "Iniciar sesión y permitir acceso",
+        "redirecting": "Acceso concedido. Volviendo a tu cliente MCP...",
+        "missingRequest": "Esta página debe abrirse desde el inicio de sesión de un cliente MCP. Vuelve a empezar desde tu cliente.",
+        "networkError": "No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo."
+    }
 }

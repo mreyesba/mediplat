@@ -9,9 +9,12 @@ import { usePostHog } from '@posthog/react';
 interface NavbarProps {
     user: { username: string; first_name: string } | null;
     setUser: (user: null) => void;
+    // Logo + language only, for pages that shouldn't offer a way out, like
+    // the MCP sign-in (/oauth2.0/*), which has to finish back at the client
+    minimal?: boolean;
 }
 
-function Navbar({ user }: NavbarProps) {
+function Navbar({ user, minimal = false }: NavbarProps) {
     const { t, i18n } = useTranslation();
     const posthog = usePostHog();
     const [menuOpen, setMenuOpen] = useState(false);
@@ -44,7 +47,7 @@ function Navbar({ user }: NavbarProps) {
         { to: '/appointments', label: t('navbar.appointments'), show: !!user },
         { to: '/account', label: t('navbar.account'), show: !user },
         { to: '/dashboards', label: t('navbar.dashboards'), show: SHOW_DASHBOARDS },
-    ].filter((link) => link.show);
+    ].filter((link) => link.show && !minimal);
 
     const languageSwitcher = (
         <div className="flex gap-1 text-xs">
@@ -63,7 +66,7 @@ function Navbar({ user }: NavbarProps) {
         </div>
     );
 
-    const logoutButton = user && (
+    const logoutButton = user && !minimal && (
         <button
             onClick={handleLogout}
             className="hover:text-sky-400 transition-colors font-medium text-base p-0 bg-transparent border-none cursor-pointer text-left">
@@ -79,8 +82,10 @@ function Navbar({ user }: NavbarProps) {
                     CANPER
                 </div>
 
+                {minimal && languageSwitcher}
+
                 {/* Desktop: links inline */}
-                <div className="hidden md:flex gap-6 items-center">
+                {!minimal && <div className="hidden md:flex gap-6 items-center">
                     {links.map((link) => (
                         <Link key={link.to} to={link.to} className="hover:text-sky-400 transition-colors">
                             {link.label}
@@ -93,10 +98,10 @@ function Navbar({ user }: NavbarProps) {
                     <div className="border-l border-slate-700 pl-4 ml-2">
                         {languageSwitcher}
                     </div>
-                </div>
+                </div>}
 
                 {/* Phone: hamburger toggle */}
-                <button
+                {!minimal && <button
                     type="button"
                     onClick={() => setMenuOpen((open) => !open)}
                     className="md:hidden p-1 -mr-1 text-slate-300 hover:text-white"
@@ -104,11 +109,11 @@ function Navbar({ user }: NavbarProps) {
                     aria-expanded={menuOpen}
                 >
                     {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-                </button>
+                </button>}
             </div>
 
             {/* Phone: links stacked under the bar while the menu is open */}
-            {menuOpen && (
+            {menuOpen && !minimal && (
                 <div className="md:hidden flex flex-col items-stretch text-left border-t border-slate-800 px-4 pb-4">
                     {links.map((link) => (
                         <Link

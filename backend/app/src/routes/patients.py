@@ -1,10 +1,10 @@
 from pydantic import BaseModel
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Security, status
 from sqlalchemy.orm import Session, joinedload
 from datetime import date, datetime
 from typing import List
 from database import get_db
-from security import get_current_user
+from security import get_current_user, PATIENTS_READ, PATIENTS_WRITE
 from config import logger
 import models
 
@@ -20,7 +20,8 @@ STAFF_ROLES = {
 }
 
 def get_staff_user(
-    current_user: str = Depends(get_current_user),
+    # Security (not Depends) so the scopes each route asks for flow down here
+    current_user: str = Security(get_current_user),
     db: Session = Depends(get_db),
 ) -> models.User:
     """Resolves the logged-in user and rejects anyone who isn't clinic staff."""
@@ -78,7 +79,7 @@ class PatientWithEntriesResponse(BaseModel):
 @router.post("/api/patient_register")
 def patient_register(
     params: PatientRegister, 
-    current_user_obj: models.User = Depends(get_staff_user),
+    current_user_obj: models.User = Security(get_staff_user, scopes=[PATIENTS_WRITE]),
     db: Session = Depends(get_db)
 ):
     logger.info("Patient register.")
@@ -124,7 +125,7 @@ def patient_register(
 @router.post("/api/add_entry")
 def add_entry(
     params: AddEntry, 
-    current_user_obj: models.User = Depends(get_staff_user),
+    current_user_obj: models.User = Security(get_staff_user, scopes=[PATIENTS_WRITE]),
     db: Session = Depends(get_db)
 ):
     logger.info("Patient register.")
@@ -155,7 +156,7 @@ def add_entry(
 
 @router.get("/api/get_entry_count")
 def get_entry_count(
-    current_user_obj: models.User = Depends(get_staff_user),
+    current_user_obj: models.User = Security(get_staff_user, scopes=[PATIENTS_READ]),
     db: Session = Depends(get_db)
 ):
     logger.info("Get entry count.")
@@ -173,7 +174,7 @@ def get_entry_count(
 
 @router.get("/api/get_patients", response_model=List[PatientWithEntriesResponse])
 def get_patients(
-    current_user_obj: models.User = Depends(get_staff_user),
+    current_user_obj: models.User = Security(get_staff_user, scopes=[PATIENTS_READ]),
     db: Session = Depends(get_db)
 ):
     logger.info("Fetching patients and entries for current provider.")

@@ -163,5 +163,16 @@
   },
   "dashboards": {
     "title": "Dashboard"
-  }
+  },
+    "oauth": {
+        "title": "Connect an MCP client",
+        "requestFrom": "{{client}} wants access to your MediPlat account.",
+        "unknownClient": "An MCP client",
+        "redirectTo": "After you sign in you'll be sent back to {{host}}.",
+        "notYou": "If you didn't start this from your own MCP client, close this page.",
+        "approve": "Sign in and allow access",
+        "redirecting": "Access granted. Returning to your MCP client...",
+        "missingRequest": "This page has to be opened from an MCP client's sign-in. Start again from your client.",
+        "networkError": "Couldn't reach the server. Check your connection and try again."
+    }
 }

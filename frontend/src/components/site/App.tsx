@@ -10,6 +10,7 @@ import FormsPage from '../authentication/FormsPage.tsx';
 import { useAuth } from '../authentication/useAuth.ts';
 import Patients from '../patients/Patients.tsx';
 import Appointments from '../appointments/Appointment.tsx';
+import Authorization from '../authentication/Authorization.tsx';
 
 // Loaded on demand so the charting library stays out of the main bundle
 const Dashboards = lazy(() => import('../dashboards/Dashboards.tsx'));
@@ -36,7 +37,7 @@ function App() {
 
 	return (
 		<div>
-			<Navbar user={user} setUser={setUser}/>
+			<Navbar user={user} setUser={setUser} minimal={location.pathname.startsWith('/oauth2.0/')}/>
 
 			{/* Page Display Area */}
             <Routes>
@@ -52,6 +53,7 @@ function App() {
                 </Route>
                 <Route path="/patients" element={requireUser(<Patients />)} />
                 <Route path="/appointments" element={requireUser(<Appointments />)} />
+                <Route path="/oauth2.0/mcp" element={<Authorization />} />
                 {SHOW_DASHBOARDS && <Route path="/dashboards" element={<Suspense fallback={null}><Dashboards /></Suspense>} />}
                 {/* Catch-all route for any undefined path */}
                 <Route path="*" element={<NotFound />} />
