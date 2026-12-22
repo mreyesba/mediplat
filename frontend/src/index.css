@@ -1,121 +1,129 @@
 @import "tailwindcss";
 @import "react-big-calendar/lib/css/react-big-calendar.css";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
 
+@custom-variant dark (&:is(.dark *));
 
+/* Design tokens (direction B, "Dense workspace"). Components use these through
+   Tailwind classes (bg-primary, text-muted-foreground, bg-sidebar, ...), never
+   raw hex, so a palette change happens here only. Light theme only for now. */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  color-scheme: light;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --background: #eef1f6;          /* app canvas behind cards */
+  --foreground: #0b1b33;
+  --card: #ffffff;
+  --card-foreground: #0b1b33;
+  --popover: #ffffff;
+  --popover-foreground: #0b1b33;
+  --primary: #1d4ed8;             /* actions, current item */
+  --primary-foreground: #ffffff;
+  --secondary: #f1f4f9;
+  --secondary-foreground: #0b1b33;
+  --muted: #f1f4f9;
+  --muted-foreground: #4a5a73;    /* 6.9:1 on white, 6.1:1 on background */
+  --accent: #eef3ff;              /* hover/selected tint */
+  --accent-foreground: #1e3a8a;
+  --destructive: #b91c1c;
+  --border: #dce2eb;
+  --input: #d3dbe7;
+  --ring: #1d4ed8;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Status: orange = needs attention, green = done/in progress */
+  --warning: #c2410c;
+  --warning-soft: #fff1e6;
+  --warning-soft-foreground: #9a3412;
+  --success-soft: #e3f4ea;
+  --success-soft-foreground: #166534;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  --chart-1: #1d4ed8;
+  --chart-2: #c2410c;
+  --chart-3: #0e7490;
+  --chart-4: #4338ca;
+  --chart-5: #4a5a73;
+
+  --radius: 0.625rem;
+
+  --sidebar: #0b1b33;
+  --sidebar-foreground: #c7d2e3;
+  --sidebar-primary: #1d4ed8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #16294a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #22385a;
+  --sidebar-ring: #93c5fd;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-heading: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-foreground: var(--warning-soft-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-foreground: var(--success-soft-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
   }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+  h1, h2, h3 {
+    @apply font-heading;
   }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 /* iOS Safari zooms the whole page when a field under 16px gets focus.
@@ -132,7 +140,7 @@ html {
 
 /* 1. Global Container Styling */
 .rbc-calendar {
-  @apply font-sans text-neutral-800;
+  @apply font-sans text-foreground;
 }
 
 /* 2. Header and Navigation Row Cleanup */
@@ -151,24 +159,24 @@ html {
 }
 
 .rbc-toolbar-label {
-  @apply text-lg font-bold text-neutral-900 !text-center;
+  @apply text-lg font-bold text-foreground !text-center;
 }
 
 .rbc-btn-group {
-  @apply bg-neutral-100 p-0.5 rounded-lg !border-none shadow-inner !inline-flex gap-0.5;
+  @apply bg-muted p-0.5 rounded-lg !border-none shadow-inner !inline-flex gap-0.5;
 }
 
 .rbc-btn-group button {
-  @apply !bg-transparent !text-neutral-600 px-3 py-1 rounded-md text-xs font-semibold !border-none cursor-pointer transition-all hover:!text-neutral-900 hover:bg-white/50 active:bg-transparent shadow-none !m-0;
+  @apply !bg-transparent !text-muted-foreground px-3 py-1 rounded-md text-xs font-semibold !border-none cursor-pointer transition-all hover:!text-foreground hover:bg-card/50 active:bg-transparent shadow-none !m-0;
 }
 
 .rbc-btn-group button.rbc-active {
-  @apply !bg-white !text-neutral-900 shadow-sm !font-bold;
+  @apply !bg-card !text-foreground shadow-sm !font-bold;
 }
 
 /* 3. Grid Column Headers Styling */
 .rbc-header {
-  @apply border-b border-neutral-200 py-3 text-xs font-bold uppercase tracking-wider text-neutral-500 bg-neutral-50/50 !border-l-0 text-center;
+  @apply border-b border-border py-3 text-xs font-bold uppercase tracking-wider text-muted-foreground bg-muted/50 !border-l-0 text-center;
 }
 
 /* 4. Grid Intersection Line Cleans */
@@ -180,16 +188,16 @@ html {
 .rbc-month-row,
 .rbc-time-header-content,
 .rbc-time-header {
-  @apply !border-neutral-100;
+  @apply !border-border;
 }
 
 .rbc-current-time-indicator {
-  @apply bg-red-500 h-0.5;
+  @apply bg-warning h-0.5;
 }
 
 /* 5. Modern Event Blocks Overrides */
 .rbc-event {
-  @apply !bg-neutral-950 !text-neutral-50 !rounded-lg !px-2.5 !py-1 !text-xs !font-medium !border-none !shadow-sm transition-all hover:scale-[1.01] hover:!bg-neutral-900;
+  @apply !bg-primary !text-primary-foreground !rounded-lg !px-2.5 !py-1 !text-xs !font-medium !border-none !shadow-sm transition-all hover:scale-[1.01] hover:!bg-primary/90;
 }
 
 /* Aligns text baseline for week/day views */
@@ -199,10 +207,9 @@ html {
 
 /* 6. Month-view Day Numbers spacing */
 .rbc-date-cell {
-  @apply p-2 text-right text-xs font-medium text-neutral-500;
+  @apply p-2 text-right text-xs font-medium text-muted-foreground;
 }
 
 .rbc-off-option, .rbc-off-range-bg {
-  @apply bg-neutral-50/30 text-neutral-300;
+  @apply bg-muted/30 text-muted-foreground/60;
 }
-  

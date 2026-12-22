@@ -1,5 +1,11 @@
 {
   "files": [],
+  "compilerOptions": {
+    // Mirrors tsconfig.app.json so tools that only read this file (shadcn CLI) see the alias
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
   "references": [
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }

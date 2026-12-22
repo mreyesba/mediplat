@@ -1,6 +1,8 @@
 {
   "app": {
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "notFound": "Page not found",
+    "backHome": "Back to home"
   },
   "navbar": {
     "home": "Home",
@@ -12,14 +14,44 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },
+  "shell": {
+    "mainNav": "Main navigation",
+    "language": "Language",
+    "roles": {
+      "patient": "Patient",
+      "provider": "Provider",
+      "front_desk": "Front desk",
+      "clinic_admin": "Clinic admin"
+    }
+  },
   "home": {
-    "title": "Welcome to our clinic!",
-    "subtitle": "We take care of your health!",
-    "upcoming": "Upcoming appointments",
+    "greeting": "Hi, {{name}}",
+    "summaryToday_one": "{{count}} appointment today",
+    "summaryToday_other": "{{count}} appointments today",
+    "summaryWeek_one": "{{count}} this week",
+    "summaryWeek_other": "{{count}} this week",
+    "newAppointment": "New appointment",
+    "nextAppointment": "Next appointment",
+    "noNext": "No upcoming appointments",
+    "noNextHint": "Appointments you add to the calendar show up here.",
+    "openCalendar": "Open calendar",
+    "today": "Today",
+    "nothingToday": "Nothing scheduled today.",
+    "status": {
+      "done": "Done",
+      "inProgress": "In progress",
+      "upcoming": "Upcoming"
+    },
+    "thisWeek": "This week",
     "viewCalendar": "View calendar",
-    "loading": "Loading...",
-    "noUpcoming": "No upcoming appointments.",
-    "loadFailed": "Couldn't load appointments."
+    "free": "Nothing booked",
+    "more_one": "+{{count}} more",
+    "more_other": "+{{count}} more",
+    "recentEntries": "Recent chart entries",
+    "allPatients": "All patients",
+    "noEntries": "No chart entries yet.",
+    "goToPatients": "Go to patients",
+    "loadFailed": "Couldn't load this. Try refreshing the page."
   },
   "account": {
     "login": "Log in",
@@ -164,15 +196,15 @@
   "dashboards": {
     "title": "Dashboard"
   },
-    "oauth": {
-        "title": "Connect an MCP client",
-        "requestFrom": "{{client}} wants access to your MediPlat account.",
-        "unknownClient": "An MCP client",
-        "redirectTo": "After you sign in you'll be sent back to {{host}}.",
-        "notYou": "If you didn't start this from your own MCP client, close this page.",
-        "approve": "Sign in and allow access",
-        "redirecting": "Access granted. Returning to your MCP client...",
-        "missingRequest": "This page has to be opened from an MCP client's sign-in. Start again from your client.",
-        "networkError": "Couldn't reach the server. Check your connection and try again."
-    }
+  "oauth": {
+    "title": "Connect an MCP client",
+    "requestFrom": "{{client}} wants access to your MediPlat account.",
+    "unknownClient": "An MCP client",
+    "redirectTo": "After you sign in you'll be sent back to {{host}}.",
+    "notYou": "If you didn't start this from your own MCP client, close this page.",
+    "approve": "Sign in and allow access",
+    "redirecting": "Access granted. Returning to your MCP client...",
+    "missingRequest": "This page has to be opened from an MCP client's sign-in. Start again from your client.",
+    "networkError": "Couldn't reach the server. Check your connection and try again."
+  }
 }

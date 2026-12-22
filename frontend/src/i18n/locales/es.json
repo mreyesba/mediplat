@@ -1,6 +1,8 @@
 {
   "app": {
-    "loading": "Cargando..."
+    "loading": "Cargando...",
+    "notFound": "Página no encontrada",
+    "backHome": "Volver al inicio"
   },
   "navbar": {
     "home": "Inicio",
@@ -12,14 +14,44 @@
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú"
   },
+  "shell": {
+    "mainNav": "Navegación principal",
+    "language": "Idioma",
+    "roles": {
+      "patient": "Paciente",
+      "provider": "Proveedor",
+      "front_desk": "Recepción",
+      "clinic_admin": "Administración"
+    }
+  },
   "home": {
-    "title": "¡Bienvenido a nuestra clínica!",
-    "subtitle": "¡Cuidamos tu salud!",
-    "upcoming": "Próximas citas",
+    "greeting": "Hola, {{name}}",
+    "summaryToday_one": "{{count}} cita hoy",
+    "summaryToday_other": "{{count}} citas hoy",
+    "summaryWeek_one": "{{count}} esta semana",
+    "summaryWeek_other": "{{count}} esta semana",
+    "newAppointment": "Nueva cita",
+    "nextAppointment": "Próxima cita",
+    "noNext": "No hay citas próximas",
+    "noNextHint": "Las citas que agregues al calendario aparecerán aquí.",
+    "openCalendar": "Abrir calendario",
+    "today": "Hoy",
+    "nothingToday": "No hay nada programado para hoy.",
+    "status": {
+      "done": "Terminada",
+      "inProgress": "En curso",
+      "upcoming": "Próxima"
+    },
+    "thisWeek": "Esta semana",
     "viewCalendar": "Ver calendario",
-    "loading": "Cargando...",
-    "noUpcoming": "No hay citas próximas.",
-    "loadFailed": "No se pudieron cargar las citas."
+    "free": "Sin citas",
+    "more_one": "+{{count}} más",
+    "more_other": "+{{count}} más",
+    "recentEntries": "Notas clínicas recientes",
+    "allPatients": "Todos los pacientes",
+    "noEntries": "Aún no hay notas clínicas.",
+    "goToPatients": "Ir a pacientes",
+    "loadFailed": "No se pudo cargar. Intenta recargar la página."
   },
   "account": {
     "login": "Iniciar sesión",
@@ -164,15 +196,15 @@
   "dashboards": {
     "title": "Tablero"
   },
-    "oauth": {
-        "title": "Conectar un cliente MCP",
-        "requestFrom": "{{client}} solicita acceso a tu cuenta de MediPlat.",
-        "unknownClient": "Un cliente MCP",
-        "redirectTo": "Después de iniciar sesión volverás a {{host}}.",
-        "notYou": "Si no iniciaste esto desde tu propio cliente MCP, cierra esta página.",
-        "approve": "Iniciar sesión y permitir acceso",
-        "redirecting": "Acceso concedido. Volviendo a tu cliente MCP...",
-        "missingRequest": "Esta página debe abrirse desde el inicio de sesión de un cliente MCP. Vuelve a empezar desde tu cliente.",
-        "networkError": "No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo."
-    }
+  "oauth": {
+    "title": "Conectar un cliente MCP",
+    "requestFrom": "{{client}} solicita acceso a tu cuenta de MediPlat.",
+    "unknownClient": "Un cliente MCP",
+    "redirectTo": "Después de iniciar sesión volverás a {{host}}.",
+    "notYou": "Si no iniciaste esto desde tu propio cliente MCP, cierra esta página.",
+    "approve": "Iniciar sesión y permitir acceso",
+    "redirecting": "Acceso concedido. Volviendo a tu cliente MCP...",
+    "missingRequest": "Esta página debe abrirse desde el inicio de sesión de un cliente MCP. Vuelve a empezar desde tu cliente.",
+    "networkError": "No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo."
+  }
 }
