@@ -1,4 +1,3 @@
-import './FormsPage.css';
 import { useId, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';

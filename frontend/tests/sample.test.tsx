@@ -7,6 +7,9 @@ import { http, HttpResponse } from 'msw'
 import React from 'react'
 import { page } from 'vitest/browser' 
 
+// The app's stylesheet, as main.tsx loads it: layouts hide the desktop sidebar
+// or the phone menu with CSS, so without it both would be on the page
+import '@/index.css'
 import App from '@/components/site/App.tsx'
 import AuthProvider from '@/components/authentication/AuthContext.tsx'
 
@@ -39,13 +42,19 @@ const mockHandlers = [
     http.post('/api/login', async ({ request }) => {
         const body = (await request.json()) as { username: string; password: string }
         if (body.username === 'valid_user' && body.password === 'password123') {
-        return HttpResponse.json({ status: 'authenticated', username: body.username })
+        // A staff role, so the staff-only Patients page is reachable
+        return HttpResponse.json({ status: 'authenticated', id: 1, username: body.username, first_name: 'Val', role: 'provider' })
         }
         return HttpResponse.json({ detail: 'Invalid credentials.' }, { status: 400 })
     }),
 
-    // Home lists upcoming appointments right after login
+    // The home dashboard loads the user's events right after login
     http.get('/api/get_events', async () => {
+        return HttpResponse.json([])
+    }),
+
+    // ...and, for staff, recent chart entries
+    http.get('/api/get_patients', async () => {
         return HttpResponse.json([])
     }),
 ]
@@ -94,8 +103,9 @@ describe('Frontend Authentication View Flows', () => {
     await passwordInput.fill('password123')
     await submitButton.click()
 
-    const homeHeading = page.getByText(/welcome to our clinic!/i)
-    await expect.element(homeHeading).toBeInTheDocument()
+    // The home dashboard; get_events is mocked empty
+    await expect.element(page.getByRole('heading', { name: /next appointment/i })).toBeInTheDocument()
+    await expect.element(page.getByText(/no upcoming appointments/i)).toBeInTheDocument()
 
     // The test viewport is phone-sized, so the nav links sit behind the menu toggle
     await page.getByRole('button', { name: /open menu/i }).click()
@@ -109,7 +119,7 @@ describe('Session handling', () => {
 
   test('a 401 mid-session sends the user to log in and says why', async () => {
     worker.use(
-      http.get('/api/me', () => HttpResponse.json({ username: 'valid_user', first_name: 'Val' })),
+      http.get('/api/me', () => HttpResponse.json({ id: 1, username: 'valid_user', first_name: 'Val', role: 'provider' })),
       http.get('/api/get_patients', () => new HttpResponse(null, { status: 401 })),
     )
 

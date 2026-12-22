@@ -81,7 +81,7 @@ function Patients() {
     const selectedPatient = patients.find((p) => p.identifier === selectedIdentifier);
 
     return (
-        <div className="flex h-screen bg-slate-50 text-slate-800 overflow-hidden">
+        <div className="flex h-svh bg-background text-slate-800 overflow-hidden">
             {/* MAIN PANEL */}
             <main className={`${showListOnMobile ? "hidden md:flex" : "flex"} flex-1 flex-col h-full overflow-hidden border-r`}>
             {/* Top Bar */}

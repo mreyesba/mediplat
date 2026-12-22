@@ -1,97 +1,88 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { apiFetch } from './api';
+import { isWithinInterval, startOfWeek, endOfWeek } from 'date-fns';
+import { CalendarPlus } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useAuth } from './components/authentication/useAuth';
+import { isStaff } from './components/authentication/roles';
+import { useHomeData, type Loadable } from './components/home/useHomeData';
+import { dateLocale, eventsOn, nextEvent, thisWeek, type CalendarEvent } from './components/home/schedule';
+import { NextAppointmentCard, RecentEntriesCard, TodayCard, WeekCard } from './components/home/widgets';
 
-const UPCOMING_LIMIT = 5;
-
-interface UpcomingEvent {
-    id: number;
-    title: string;
-    start: Date;
-    end: Date;
+// Re-render every minute so "in 25 minutes" and the done/in progress badges stay current
+function useNow(intervalMs = 60_000) {
+    const [now, setNow] = useState(() => new Date());
+    useEffect(() => {
+        const id = setInterval(() => setNow(new Date()), intervalMs);
+        return () => clearInterval(id);
+    }, [intervalMs]);
+    return now;
 }
 
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// Welcome dashboard. Everything on it comes from existing endpoints; panels
+// from the mockups that need new backend features (messages, requests,
+// check-ins, other providers' schedules) are left out until those exist.
 function Home() {
     const { t, i18n } = useTranslation();
-    const [upcoming, setUpcoming] = useState<UpcomingEvent[] | null>(null);
-    const [loadFailed, setLoadFailed] = useState(false);
+    const { user } = useAuth();
+    const staff = isStaff(user?.role);
+    const now = useNow();
+    const locale = dateLocale(i18n.resolvedLanguage);
+    const { events, entries } = useHomeData(staff);
 
-    useEffect(() => {
-        const fetchUpcoming = async () => {
-            try {
-                const res = await apiFetch(`/api/get_events`, {
-                    credentials: 'include',
-                });
-                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+    const ready = events.status === 'ready' ? events.value : [];
+    const todays = eventsOn(ready, now);
+    const weekCount = ready.filter((evt) =>
+        isWithinInterval(evt.start, { start: startOfWeek(now, { weekStartsOn: 1 }), end: endOfWeek(now, { weekStartsOn: 1 }) }),
+    ).length;
 
-                const data: { id: number; title: string; start: string; end: string }[] = await res.json();
-                const now = new Date();
-                setUpcoming(
-                    data
-                        .map((evt) => ({ ...evt, start: new Date(evt.start), end: new Date(evt.end) }))
-                        // Keep appointments that are still in progress, not just future ones
-                        .filter((evt) => evt.end >= now)
-                        .sort((a, b) => a.start.getTime() - b.start.getTime())
-                        .slice(0, UPCOMING_LIMIT)
-                );
-            } catch (error) {
-                console.error('Upcoming events retrieval failed:', error);
-                setLoadFailed(true);
-            }
-        };
-        fetchUpcoming();
-    }, []);
+    const next: Loadable<CalendarEvent | null> =
+        events.status === 'ready' ? { status: 'ready', value: nextEvent(ready, now) } : events;
+    const today: Loadable<CalendarEvent[]> =
+        events.status === 'ready' ? { status: 'ready', value: todays } : events;
 
-    const formatWhen = (date: Date) =>
-        date.toLocaleString(i18n.resolvedLanguage, {
-            weekday: 'short',
-            month: 'short',
-            day: 'numeric',
-            hour: 'numeric',
-            minute: '2-digit',
-        });
+    const dateHeading = capitalize(
+        now.toLocaleDateString(i18n.resolvedLanguage, { weekday: 'long', month: 'long', day: 'numeric' }),
+    );
 
     return (
-        <div>
-            <section className="hero-section bg-slate-100 py-16 md:py-20 px-4 text-center">
-                <h1 className="text-4x1 font-bold mb-4">
-                    {t('home.title')}
-                </h1>
-                <p className="text-gray-600">
-                    {t('home.subtitle')}
-                </p>
-            </section>
-
-            <section className="max-w-2xl w-full mx-auto my-8 px-4 text-left">
-                <div className="bg-white rounded-xl border shadow-sm">
-                    <div className="flex justify-between items-center border-b px-5 py-3">
-                        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">
-                            {t('home.upcoming')}
-                        </h2>
-                        <Link to="/appointments" className="text-sm text-sky-600 hover:underline">
-                            {t('home.viewCalendar')}
-                        </Link>
-                    </div>
-
-                    {loadFailed ? (
-                        <p className="px-5 py-4 text-sm text-red-600">{t('home.loadFailed')}</p>
-                    ) : upcoming === null ? (
-                        <p className="px-5 py-4 text-sm text-slate-400">{t('home.loading')}</p>
-                    ) : upcoming.length === 0 ? (
-                        <p className="px-5 py-4 text-sm text-slate-400">{t('home.noUpcoming')}</p>
-                    ) : (
-                        <ul className="divide-y">
-                            {upcoming.map((evt) => (
-                                <li key={evt.id} className="flex justify-between items-center gap-4 px-5 py-3">
-                                    <span className="text-sm font-medium text-slate-800 truncate">{evt.title}</span>
-                                    <span className="text-xs text-slate-500 shrink-0">{formatWhen(evt.start)}</span>
-                                </li>
-                            ))}
-                        </ul>
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 p-4 md:p-6">
+            <header className="flex flex-wrap items-end justify-between gap-3">
+                <div className="flex flex-col gap-0.5">
+                    <p className="text-sm font-medium text-muted-foreground">{t('home.greeting', { name: user?.first_name })}</p>
+                    <h1 className="text-2xl font-bold md:text-3xl">{dateHeading}</h1>
+                    {events.status === 'ready' && (
+                        <p className="text-sm text-muted-foreground">
+                            {t('home.summaryToday', { count: todays.length })} · {t('home.summaryWeek', { count: weekCount })}
+                        </p>
                     )}
                 </div>
-            </section>
+                <Button asChild size="lg">
+                    <Link to="/appointments"><CalendarPlus aria-hidden="true" />{t('home.newAppointment')}</Link>
+                </Button>
+            </header>
+
+            <div className="grid gap-4 lg:grid-cols-3">
+                <div className="lg:col-span-2 grid">
+                    <NextAppointmentCard events={next} now={now} locale={locale} />
+                </div>
+                <TodayCard events={today} now={now} locale={locale} />
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-3">
+                <div className={staff ? 'min-w-0 lg:col-span-2' : 'min-w-0 lg:col-span-3'}>
+                    <WeekCard
+                        days={thisWeek(ready, now)}
+                        loading={events.status === 'loading'}
+                        error={events.status === 'error'}
+                        locale={locale}
+                    />
+                </div>
+                {entries && <RecentEntriesCard entries={entries} locale={locale} />}
+            </div>
         </div>
     );
 }
